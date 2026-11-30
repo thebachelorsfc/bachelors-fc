@@ -3,7 +3,7 @@ export const dynamic = "force-dynamic";
 const EXTS = ["mp4", "webm", "mov", "m4v"];
 // Start a phone-gallery video upload (2026-10-31): returns a one-time signed
 // URL so the browser sends the video DIRECTLY to Supabase Storage — the
-// anthem pattern. Through-the-server uploads die on Vercel's ~4.5 MB cap.
+// signed-upload pattern. Through-the-server uploads die on Vercel's ~4.5 MB cap.
 export async function POST(req: Request) { if (!isAdmin()) return NextResponse.json({ error: "Admin login required" }, { status: 401 });
   const w = supabaseWrite(); if (!w) return NextResponse.json({ error: "Storage is not set up yet" }, { status: 501 });
   const b = await req.json().catch(() => ({}));

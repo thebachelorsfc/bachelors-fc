@@ -16,7 +16,7 @@ export async function GET() { if (!isAdmin()) return NextResponse.json({ error: 
   }));
   const storageFiles: string[] = [];
   try {
-    for (const prefix of ["", "hero", "grounds", "people", "anthem"]) {
+    for (const prefix of ["", "hero", "grounds", "people"]) {
       const { data } = await w.storage.from("gallery").list(prefix, { limit: 1000 });
       for (const f of data ?? []) if ((f as any).id) storageFiles.push(prefix ? `${prefix}/${f.name}` : f.name);
     }

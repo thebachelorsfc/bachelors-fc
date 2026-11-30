@@ -4,7 +4,7 @@ const EXTS = ["jpg", "jpeg", "png", "webp", "gif"];
 // Start a player-photo upload (2026-10-31): returns a one-time signed URL so
 // the browser sends the photo DIRECTLY to Supabase Storage. The old
 // through-the-server POST died on Vercel's ~4.5 MB function payload cap for
-// ordinary phone photos — the anthem lesson. The client PATCHes photo_url
+// ordinary phone photos — the 4.5 MB lesson. The client PATCHes photo_url
 // with the returned public URL once the upload lands.
 export async function POST(req: Request, { params }: { params: { id: string } }) { if (!isAdmin()) return NextResponse.json({ error: "Admin login required" }, { status: 401 });
   const w = supabaseWrite(); if (!w) return NextResponse.json({ error: "Storage is not set up yet" }, { status: 501 });
