@@ -12,7 +12,6 @@ import PlayerCard, { OpenShirt } from "@/components/PlayerCard";
 import Counter from "@/components/Counter";
 import FacebookFeed from "@/components/FacebookFeed";
 import FanWall from "@/components/FanWall";
-import AnthemPlayer from "@/components/AnthemPlayer";
 import NextMatchCard from "@/components/NextMatchCard";
 import SquadCarousel from "@/components/SquadCarousel";
 import CardCarousel from "@/components/CardCarousel";
@@ -130,15 +129,6 @@ export default async function Home(){
       <p className="copy" style={{maxWidth:720}}>Bachelor life is its own quiet battle. No partner, no family of your own yet — just time, energy, and choices that can go either way. We built The Bachelors FC because that energy deserved a better outlet than loneliness, comparison, and the habits that follow. Through real football, we grow discipline. Through brotherhood, we grow leadership. Every session, every match, every story — documented, so it never stays confined to just us.</p>
       <CardCarousel slide="min(320px,84%)">{PILLARS.map(p=><div className="card" key={p.no}><div className="eyebrow">{p.no} / {p.title}</div><h3>{p.sub}</h3><p style={{color:"var(--muted)"}}>{p.text}</p></div>)}</CardCarousel>
     </section>
-
-    {SITE.anthemSrc && (
-      <section className="wrap">
-        <p className="eyebrow">Club Anthem</p>
-        <h2>Our Anthem</h2>
-        <p className="copy" style={{maxWidth: 640}}>The song of the brotherhood — press play, sing along, and feel what this club stands for.</p>
-        <AnthemPlayer />
-      </section>
-    )}
 
     <section className="wrap" id="kit"><p className="eyebrow">The Kits</p><h2>Our colors, our identity</h2>
       <CardCarousel slide="min(520px,92%)">

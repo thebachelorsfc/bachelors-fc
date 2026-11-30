@@ -8,8 +8,6 @@ import { SITE, JSON_LD } from "@/lib/site";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import RecoveryRedirect from "@/components/RecoveryRedirect";
-import AnthemProvider from "@/components/AnthemProvider";
-import { resolveAnthemSrc } from "@/lib/anthem";
 import { getTickerItems } from "@/lib/ticker";
 import TopButton from "@/components/TopButton";
 import ChatWidget from "@/components/ChatWidget";
@@ -43,7 +41,6 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#06060a" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const anthemSrc = await resolveAnthemSrc();
   const tickerText = (await getTickerItems()).join(" ✦ ") + " ✦ ";
   // Scroll speed stays constant no matter how much text the owner saves:
   // the CSS animation moves half the track in a fixed time, so a longer
@@ -57,7 +54,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <script dangerouslySetInnerHTML={{ __html: "try{var t=localStorage.getItem('bfc-theme');if(t==='light')document.documentElement.dataset.theme='light'}catch(e){}" }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
         <div className="ticker" aria-hidden="true"><div className="ticker-track" style={{ animationDuration: `${tickerDur}s` }}>{[0,1].map(k=><span key={k}>{tickerText.repeat(2)}</span>)}</div></div>
-        <AnthemProvider src={anthemSrc}><Header />{children}<Footer /><TopButton /></AnthemProvider><ChatWidget /><RecoveryRedirect /><Analytics /><SwRegister /><RevealInit />
+        <Header />{children}<Footer /><TopButton /><ChatWidget /><RecoveryRedirect /><Analytics /><SwRegister /><RevealInit />
       </body>
     </html>
   );
