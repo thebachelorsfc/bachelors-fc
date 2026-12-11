@@ -18,7 +18,7 @@ export const SITE = {
   founder: "Mostafa",
   contacts: {
     email: "thebachelorsfc@gmail.com",
-    facebook: "https://www.facebook.com/share/1BpXvUbupE/",
+    facebook: "https://www.facebook.com/TheBachelorsFC",
     messenger: "https://m.me/TheBachelorsFC",
     whatsappGroup: "https://chat.whatsapp.com/HtVCs6GprUc1RSeuJH7xSI",
     maps: "https://www.google.com/maps/place/The+Bachelors+FC/data=!4m2!3m1!1s0x30acd92dd11a567f:0xc6040e1a5c4a9968!18m1!1e1",
